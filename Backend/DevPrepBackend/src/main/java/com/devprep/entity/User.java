@@ -30,8 +30,11 @@ public class User {
 	private String name;
 	
 	@Column(unique = true)
-	private String nickName;
+	private String nickname;
 	
 	@Column(unique = true)
 	private String email;
+	
+	@Column(nullable = false)
+	private Roll role;
 }
