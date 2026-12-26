@@ -35,6 +35,10 @@ public class AuthService {
 	        );
 	    }
 		
+		if (!req.getPassword().equals(req.getConfirmPassword())) {
+			throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
+		}
+		
 		if (userRepository.findByEmail(req.getEmail()).isPresent()) {
 			throw new IllegalArgumentException("이미 존재하는 이메일입니다.");
 		}
